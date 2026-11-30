@@ -99,7 +99,7 @@ export const projects = [
     links: [{ label: "Source", href: "https://github.com/zaim860/valyria" }] as Link[],
   },
   {
-    title: "CampusConnect",
+    title: "Campus Connect",
     description: "A campus social media platform that allows students to manage their budget and order food",
     tags: ["HTML/CSS", "JavaScript", "SQL"],
     links: [{ label: "Source", href: "https://github.com/zaim860/CampusConnect" }] as Link[],

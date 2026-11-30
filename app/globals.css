@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light;
   --star: polygon(50% 0, 61% 14%, 79% 6%, 80% 25%, 98% 29%, 87% 45%, 100% 58%, 82% 66%, 86% 85%, 66% 82%, 57% 100%, 45% 85%, 27% 96%, 24% 77%, 4% 74%, 15% 57%, 0 42%, 19% 34%, 17% 14%, 37% 19%);
   --ink: #000;
   --paper: #fff;
@@ -344,3 +345,5 @@ ul.plain li { margin-bottom: 0.8rem; }
   .bd-web { width: 140px; height: 140px; }
   .bd-skyline { height: 90px; }
 }
+
+.btn--yellow { background: var(--yellow); color: var(--ink); }
