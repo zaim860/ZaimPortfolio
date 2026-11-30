@@ -66,10 +66,6 @@ export default function HelloBurst({ avatar, alt, position = "center", fit = "co
           />
         </button>
       </div>
-      <p className="hint" aria-hidden="true" style={{ visibility: photo ? "hidden" : "visible" }}>
-        Who&apos;s behind the HELLO? <span className="only-hover">Hover</span>
-        <span className="only-touch">Tap</span> to find out!
-      </p>
     </div>
   );
 }
