@@ -1,5 +1,5 @@
 import { profile } from "@/data/portfolio";
-import Panel from "./Panel";
+import HelloBurst from "./HelloBurst";
 
 export default function Hero() {
   return (
@@ -20,16 +20,12 @@ export default function Hero() {
         </div>
       </div>
       <div className="hero__art">
-        {profile.avatar ? (
-          <Panel tilt="right" className="hero__photo">
-            <img src={profile.avatar} alt={profile.name} />
-          </Panel>
-        ) : (
-          <div className="burst" aria-hidden="true">
-            <span className="burst__a">HELLO!</span>
-            <span className="burst__b">POW!</span>
-          </div>
-        )}
+        <HelloBurst
+          avatar={profile.avatar}
+          alt={profile.name}
+          position={profile.avatarPosition}
+          fit={(profile as { avatarFit?: "contain" | "cover" }).avatarFit}
+        />
       </div>
     </header>
   );

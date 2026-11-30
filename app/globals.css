@@ -1,4 +1,5 @@
 :root {
+  --star-soft: polygon(50.0% 0.0%, 60.9% 9.4%, 75.0% 6.7%, 79.7% 20.3%, 93.3% 25.0%, 90.6% 39.1%, 100.0% 50.0%, 90.6% 60.9%, 93.3% 75.0%, 79.7% 79.7%, 75.0% 93.3%, 60.9% 90.6%, 50.0% 100.0%, 39.1% 90.6%, 25.0% 93.3%, 20.3% 79.7%, 6.7% 75.0%, 9.4% 60.9%, 0.0% 50.0%, 9.4% 39.1%, 6.7% 25.0%, 20.3% 20.3%, 25.0% 6.7%, 39.1% 9.4%);
   color-scheme: only light;
   --star: polygon(50% 0, 61% 14%, 79% 6%, 80% 25%, 98% 29%, 87% 45%, 100% 58%, 82% 66%, 86% 85%, 66% 82%, 57% 100%, 45% 85%, 27% 96%, 24% 77%, 4% 74%, 15% 57%, 0 42%, 19% 34%, 17% 14%, 37% 19%);
   --ink: #000;
@@ -107,10 +108,19 @@ ul.plain li { margin-bottom: 0.8rem; }
 }
 .hero__tagline { margin-top: 1.5rem; font-weight: 700; }
 .hero__links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-.hero__art { display: flex; justify-content: center; }
-.hero__photo img { display: block; width: 100%; max-width: 280px; }
+.hero__art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; }
+.burst-area { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+
+/* outline + hard shadow around the clipped shape (filter runs before clip-path, so it lives on a wrapper) */
+.burst-fx {
+  filter: drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink))
+    drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(6px 6px 0 var(--ink));
+}
+.burst-fx--idle { animation: nudge 3s ease-in-out infinite; }
 
 .burst {
+  --r: -8deg;
+  position: relative;
   display: grid;
   place-items: center;
   width: min(300px, 70vw);
@@ -122,9 +132,66 @@ ul.plain li { margin-bottom: 0.8rem; }
   -webkit-text-stroke: 2px var(--ink);
   text-shadow: 3px 3px 0 var(--ink);
   clip-path: var(--star);
-  transform: rotate(-8deg);
+  transform: rotate(var(--r));
 }
-.burst__b { display: none; }
+button.burst { border: 0; padding: 0; cursor: pointer; }
+button.burst:focus-visible { outline: 4px dashed var(--ink); outline-offset: -12px; }
+.burst--photo { --r: -3deg; clip-path: var(--star-soft); background: var(--ink); }
+.burst__text { transition: opacity 0.15s; }
+.burst__img { opacity: 0; transition: opacity 0.15s; }
+.burst__img--contain { transform: scale(0.88); } /* keeps the photo corners inside the star */
+.burst--photo .burst__img { opacity: 1; }
+.burst--photo .burst__text { opacity: 0; }
+.pop-0 { animation: popA 0.5s ease-out; }
+.pop-1 { animation: popB 0.5s ease-out; }
+
+/* caption that gives people a reason to hover */
+.hint {
+  position: relative;
+  background: var(--ink);
+  color: var(--yellow);
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.9rem;
+  transform: rotate(2deg);
+  text-align: center;
+}
+.hint::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  margin-left: -8px;
+  border: 8px solid transparent;
+  border-top: 0;
+  border-bottom: 12px solid var(--ink);
+}
+.only-touch { display: none; }
+@media (hover: none) {
+  .only-hover { display: none; }
+  .only-touch { display: inline; }
+}
+
+@keyframes popA {
+  0% { transform: rotate(calc(var(--r) - 22deg)) scale(0.8); }
+  60% { transform: rotate(calc(var(--r) + 12deg)) scale(1.2); }
+  100% { transform: rotate(var(--r)) scale(1); }
+}
+@keyframes popB {
+  0% { transform: rotate(calc(var(--r) - 22deg)) scale(0.8); }
+  60% { transform: rotate(calc(var(--r) + 12deg)) scale(1.2); }
+  100% { transform: rotate(var(--r)) scale(1); }
+}
+@keyframes nudge {
+  0%, 78%, 100% { scale: 1; }
+  84% { scale: 1.08; }
+  90% { scale: 0.97; }
+  95% { scale: 1.05; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst-fx--idle, .pop-0, .pop-1 { animation: none; }
+}
 
 /* ---------- Speech bubble ---------- */
 .bubble {
@@ -284,9 +351,6 @@ ul.plain li { margin-bottom: 0.8rem; }
   }
   .hero__title:hover { transform: rotate(2deg) scale(1.08); }
   .hero__name:hover { animation: shake 0.4s linear; }
-  .burst:hover { animation: pow 0.5s forwards; }
-  .burst:hover .burst__a { display: none; }
-  .burst:hover .burst__b { display: inline; }
   .bubble:hover { transform: scale(1.05) rotate(-1deg); }
   .chip:hover {
     transform: translateY(-3px) rotate(-4deg) scale(1.1);

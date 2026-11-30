@@ -6,10 +6,11 @@ export type Link = { label: string; href: string };
 export const profile = {
   name: "Za'im",
   title: "Information Technology Student",
-  tagline: "Asipiring student that loves tech :).",
+  tagline: "Aspiring student that loves tech :).",
   intro:
     "Hi! I'm a student who loves history, games and any kinds of technology and like to see how things work",
-  avatar: "", // e.g. "/me.jpg" (put the file in /public). Leave "" to show a comic burst instead.
+  avatar: "/me.jpeg",          // ← replace the old avatar line with these two lines
+  avatarPosition: "center",   // ←
   links: [
     { label: "Personal Email", href: "mailto:zaimfadzly@gmail.com" },
     { label: "School Email", href: "mailto:ZAFBYAHYA02.25@ichat.sp.edu.sg" },
@@ -105,3 +106,4 @@ export const projects = [
     links: [{ label: "Source", href: "https://github.com/zaim860/CampusConnect" }] as Link[],
   },
 ];
+
