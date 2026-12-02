@@ -14,6 +14,7 @@ export const profile = {
   links: [
     { label: "Personal Email", href: "mailto:zaimfadzly@gmail.com" },
     { label: "School Email", href: "mailto:ZAFBYAHYA02.25@ichat.sp.edu.sg" },
+    { label: "Resume", href: "/resume.pdf" },
     //{ label: "GitHub", href: "https://github.com/yourname" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/zaimfadzly/" },
   ] as Link[],
@@ -85,13 +86,10 @@ export const experience = [
 
 export const projects = [
   {
-    title: "StudyFI",
-    description: "UI/UX group project. A school study system",
-    tags: ["Figma", "UI/UX Design"],
-    links: [
-      { label: "Live", href: "https://www.figma.com/proto/FlAQ0oUhKTH6SOY20gMLFw/Group-4-Prototype--Copy-?node-id=2-777&t=fC7MedJDZHcoBzE9-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A777" },
-      { label: "Source", href: "https://www.figma.com/design/FlAQ0oUhKTH6SOY20gMLFw/Group-4-Prototype--Copy-?node-id=0-1&t=pcxe3FDYgek8dDQq-1" },
-    ] as Link[],
+    title: "Za'im Image Converter",
+    description: "A web application that allows users to convert images to different formats.",
+    tags: ["Next.js", "HTML/CSS", "JavaScript"],
+    links: [{ label: "Live", href: "https://zaimimageconverter.netlify.app/" }] as Link[],
   },
   {
     title: "Wellness Platform",
@@ -105,5 +103,14 @@ export const projects = [
     tags: ["HTML/CSS", "JavaScript", "SQL"],
     links: [{ label: "Source", href: "https://github.com/zaim860/CampusConnect" }] as Link[],
   },
+  {
+    title: "StudyFI",
+    description: "UI/UX group project. A school study system",
+    tags: ["Figma", "UI/UX Design"],
+    links: [
+      { label: "Live", href: "https://www.figma.com/proto/FlAQ0oUhKTH6SOY20gMLFw/Group-4-Prototype--Copy-?node-id=2-777&t=fC7MedJDZHcoBzE9-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A777" },
+      { label: "Source", href: "https://www.figma.com/design/FlAQ0oUhKTH6SOY20gMLFw/Group-4-Prototype--Copy-?node-id=0-1&t=pcxe3FDYgek8dDQq-1" },
+    ] as Link[],
+  }
 ];
 

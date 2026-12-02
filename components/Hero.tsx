@@ -1,7 +1,12 @@
 import { profile } from "@/data/portfolio";
-import HelloBurst from "./HelloBurst";
+import HelloPhoto from "./HelloPhoto";
+import EmailButton from "./EmailButton";
+
+const isMail = (href: string) => href.toLowerCase().startsWith("mailto:");
 
 export default function Hero() {
+  const mailLinks = profile.links.filter((l) => isMail(l.href));
+
   return (
     <header className="hero">
       <div className="hero__text">
@@ -12,20 +17,25 @@ export default function Hero() {
         </div>
         <p className="hero__tagline">{profile.tagline}</p>
         <div className="hero__links">
-          {profile.links.map((l) => (
-            <a key={l.label} className="btn" href={l.href} target="_blank" rel="noreferrer">
-              {l.label}
-            </a>
-          ))}
+          {profile.links.map((l) =>
+            isMail(l.href) ? (
+              <EmailButton
+                key={l.label}
+                label={l.label}
+                email={l.href.replace(/^mailto:/i, "").split("?")[0]}
+                // 1st email pops out above its button, 2nd below, and so on
+                placement={mailLinks.indexOf(l) % 2 === 0 ? "top" : "bottom"}
+              />
+            ) : (
+              <a key={l.label} className="btn" href={l.href} target="_blank" rel="noreferrer">
+                {l.label}
+              </a>
+            )
+          )}
         </div>
       </div>
       <div className="hero__art">
-        <HelloBurst
-          avatar={profile.avatar}
-          alt={profile.name}
-          position={profile.avatarPosition}
-          fit={(profile as { avatarFit?: "contain" | "cover" }).avatarFit}
-        />
+        <HelloPhoto avatar={profile.avatar} alt={profile.name} position={profile.avatarPosition} />
       </div>
     </header>
   );

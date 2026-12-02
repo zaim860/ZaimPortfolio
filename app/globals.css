@@ -411,3 +411,108 @@ button.burst:focus-visible { outline: 4px dashed var(--ink); outline-offset: -12
 }
 
 .btn--yellow { background: var(--yellow); color: var(--ink); }
+
+/* ---------- Email popout ---------- */
+.email { position: relative; display: inline-block; }
+.email--open { z-index: 30; }
+button.btn { font-weight: 400; line-height: 1.5; cursor: pointer; }
+.popout {
+  --shift: 0px;
+  position: absolute;
+  left: 0;
+  z-index: 30;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 2.5rem));
+  background: var(--paper);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 0.9rem 1.1rem;
+  transform: translateX(var(--shift));
+  animation: popoutIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.popout--top { bottom: calc(100% + 18px); transform-origin: left bottom; }
+.popout--bottom { top: calc(100% + 18px); transform-origin: left top; }
+.popout::after {
+  content: "";
+  position: absolute;
+  left: calc(28px - var(--shift));
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  transform: rotate(45deg);
+}
+.popout--top::after { bottom: -11px; border-right: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.popout--bottom::after { top: -11px; border-left: 4px solid var(--ink); border-top: 4px solid var(--ink); }
+.popout__email { font-weight: 700; word-break: break-all; }
+.popout__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+@keyframes popoutIn { 0% { opacity: 0; scale: 0.7; } 100% { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .popout { animation: none; } }
+
+/* ---------- Photo + "chat" hello bubble ---------- */
+.hello { position: relative; width: min(420px, 100%); padding-top: 48px; }
+.hello__photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+  transform: rotate(1.5deg);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hello__bubble {
+  position: absolute;
+  top: 0;
+  left: -10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 130px;
+  min-height: 56px;
+  padding: 0.1rem 1.3rem;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-4deg);
+  animation: bubbleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+.hello__bubble--solo { position: relative; left: 0; }
+.hello__bubble::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: -22px;
+  width: 22px;
+  height: 22px;
+  background: var(--paper);
+  border-right: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+  transform: skewX(35deg) rotate(-20deg);
+}
+.hello__dots, .hello__text { grid-area: 1 / 1; }
+.hello__dots { display: flex; gap: 6px; align-items: center; animation: dotsGone 0.01s linear 1.6s forwards; }
+.hello__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); animation: dotBounce 0.6s ease-in-out infinite; }
+.hello__dots i:nth-child(2) { animation-delay: 0.15s; }
+.hello__dots i:nth-child(3) { animation-delay: 0.3s; }
+.hello__text {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--red);
+  text-shadow: 2px 2px 0 var(--ink);
+  animation: helloIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 1.6s both;
+}
+@keyframes bubbleIn { from { opacity: 0; transform: rotate(-4deg) scale(0.3); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+@keyframes dotBounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+@keyframes dotsGone { to { opacity: 0; visibility: hidden; } }
+@keyframes helloIn { from { opacity: 0; transform: scale(0.4) rotate(-10deg); } to { opacity: 1; transform: none; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hello__photo:hover { transform: rotate(0deg) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hello__bubble, .hello__text { animation: none; }
+  .hello__dots { display: none; }
+}
