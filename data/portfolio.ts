@@ -55,7 +55,7 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    quote: "\"Zaim has truly impressed us during his six-month attachment as a full-stack developer intern. His programming skills stand out, and he consistently tackles complex problems with critical and creative thinking.\"",
+    quote: "\"Zaim has truly impressed us during his nine-month attachment as a full-stack developer intern. His programming skills stand out, and he consistently tackles complex problems with critical and creative thinking.\"",
     name: "Chris Lok",
     role: "Supervisor, First World Tech",
     pdf: "/testimonials/Testimonial for Zaim.pdf",
